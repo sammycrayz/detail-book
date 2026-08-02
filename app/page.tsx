@@ -1,14 +1,13 @@
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/home/Hero";
+import Services from "@/components/home/Services";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen">
       <Navbar />
-
-      <h1 className="text-black text-5xl font-bold">
-        DetailBook
-        </h1>
+      <Hero />
+      <Services />
     </main>
   );
 }
