@@ -3,7 +3,8 @@ import Button from "@/components/ui/Button";
 export default function Hero () {
     return (
         <section className= "flex min-h-[85vh] items-center px-8">
-            <div className= "max-w-2xl">
+            <div className= "max-w-3xl">
+
                 <p className= "mb-3 text-blue-500 font-semibold uppercase tracking-widest">
                     Auto Detailing
                 </p>
@@ -11,12 +12,11 @@ export default function Hero () {
             <h1 className= "text-6xl font-black leading-tight">
                 SHOWROOM SHINE.
                 <br />
-                AT YOUR DOORSTEP.
+                ALL THE TIME.
             </h1>
 
             <p className= "mt-6 text-lg text-zinc-400">
-                Professional detailing that restores your vehicle&apos;s shine
-                without you ever leaving your home.
+                Professional detailing that restores your vehicle&apos;s appearance with precision, care, and attention to detail
             </p>
 
             <div className= "mt-10 flex gap-4">

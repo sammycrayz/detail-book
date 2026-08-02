@@ -4,7 +4,7 @@ import Services from "@/components/home/Services";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-black text-white">
       <Navbar />
       <Hero />
       <Services />

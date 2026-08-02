@@ -12,7 +12,7 @@ export default function Button ({
 
     const variantStyles = {
         primary: 
-            "bg-blue-700 text-white hover:bg-blue-600",
+            "bg-blue-700 text-white hover:bg-blue-400",
 
         secondary: 
         "border border-white text-white hover:bg-white hover:text-black",

@@ -6,10 +6,10 @@
 
 :root {
   /* Brand Colors */
-  --background: #000000;
+   --background: #050505;
   --foreground: #ffffff;
 
-  --primary: #1e40af;
+  --primary-blue: #1d4ed8;
   --primary-hover: #1d4ed8;
 
   --surface: #111111;
@@ -22,7 +22,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --color-primary: var(--primary);
+   --color-primary-blue: var(--primary-blue);
   --color-primary-hover: var(--primary-hover);
 
   --color-surface: var(--surface);
