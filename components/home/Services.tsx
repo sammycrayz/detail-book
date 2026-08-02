@@ -6,14 +6,17 @@ export default function Services() {
         <section className="px-8 py-20">
             <div className="mx-auto max-w-6xl">
 
+            <div className="text-center"> 
                 <h2 className="text-4xl font-black">
                     Our Services
                 </h2>
 
-                <p className="mt-4 text-zinc-400">
+                <p className="mx-auto mt-4 text-zinc-400">
                     Professional detailing services designed 
                     to bring your vehicle back to life.
                 </p>
+
+                </div>
 
                 <div className="mt-10 grid gap-6 md:grid-cols-3">
                     {services.map((service) => (

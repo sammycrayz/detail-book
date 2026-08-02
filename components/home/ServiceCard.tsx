@@ -11,8 +11,9 @@ export default function ServiceCard({
     price,
 }: ServiceCardProps) {
     return (
-        <div className="rounded-xl border-zinc-800 bg-zinc-950 p-6">
-            <h3 className="text-xl font-bold">
+        <div className="group rounded-xl border border-zinc-800 bg-zinc-950 p-6 transition hover:-translate-y-1 hover:border-blue-600">
+            <div className="mb-4 h-1 w-12 rounded-full bg-blue-600" />
+            <h3 className="text-xl font-bold transition group-hover:text-blue-400">
                 {title}
             </h3>
 
