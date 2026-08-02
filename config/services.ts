@@ -9,7 +9,7 @@ export const services: Service[] = [
         title: "Basic Exterior Wash",
         price: "Starting at $25",
         description:
-        "A comple exterior refresh inclusing wash, wheels, tires, and trim. Perfect for keeping your vehicle looking its best.",
+        "A complete exterior refresh inclusing wash, wheels, tires, and trim. Perfect for keeping your vehicle looking its best.",
     },
 
     {
