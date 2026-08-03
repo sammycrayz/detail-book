@@ -3,6 +3,9 @@ import Hero from "@/components/home/Hero";
 import Services from "@/components/home/Services";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import Gallery from "@/components/home/Gallery";
+import CTA from "@/components/home/CTA";
+import Contact from "@/components/home/Contact";
+import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (
@@ -12,6 +15,9 @@ export default function Home() {
       <Services />
       <WhyChooseUs />
       <Gallery />
+      <CTA />
+      <Contact />
+      <Footer />
     </main>
   );
 }
