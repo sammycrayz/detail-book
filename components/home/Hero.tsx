@@ -2,7 +2,7 @@ import Button from "@/components/ui/Button";
 
 export default function Hero () {
     return (
-        <section className= "flex min-h-[85vh] items-center px-8">
+        <section id="home" className= "flex min-h-[85vh] items-center px-8">
             <div className= "mx-auto max-w-3xl text-center">
 
                 <p className= "mb-3 text-blue-500 font-semibold uppercase tracking-widest">

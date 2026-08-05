@@ -4,7 +4,7 @@ import Services from "@/components/home/Services";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import Gallery from "@/components/home/Gallery";
 import CTA from "@/components/home/CTA";
-import Contact from "@/components/home/Contact";
+import Contact from "@/components/contact/Contact";
 import Footer from "@/components/layout/Footer";
 
 export default function Home() {

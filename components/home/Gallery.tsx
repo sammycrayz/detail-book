@@ -3,7 +3,7 @@ import TransformationCard from "@/components/home/TransformationCard";
 
 export default function Gallery() {
     return (
-            <section className="px-8 py-20">
+            <section id="gallery" className="px-8 py-20">
                 <div className="mx-auto max-w-6xl">
 
                     <div className="text-center">
