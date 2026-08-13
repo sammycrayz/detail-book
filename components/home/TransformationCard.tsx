@@ -31,6 +31,7 @@ export default function TransformationCard({
                     alt={`${title} before`}
                     className="rounded-lg object-cover"
                     fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     />
                     </div>
                 </div>
@@ -46,6 +47,7 @@ export default function TransformationCard({
                         alt={`${title} after`}
                         className="rounded-lg object-cover"
                         fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
                         />
                         </div>
                     </div>

@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
 import Button from "@/components/ui/Button";
+import Link from "next/link";
 
 export default function Navbar() {
     return (
@@ -25,10 +26,12 @@ export default function Navbar() {
                     Contact
                 </a>
         
-
+            <Link href="/book">
                 <Button>
                     Book Now
                     </Button>
+            </Link>
+                
             </div>
         </nav>
     );
