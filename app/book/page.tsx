@@ -5,6 +5,8 @@ import Image from "next/image";
 
 import { services } from "@/data/services";
 
+import type { Booking } from "@/data/bookings";
+
 import BookingSteps from "@/components/booking/BookingSteps";
 import ServiceSelector from "@/components/booking/ServiceSelector";
 import VehicleSelector from "@/components/booking/VehicleSelector";
@@ -19,6 +21,10 @@ export default function BookPage() {
     const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
     const [selectedDate, setSelectedDate] = useState<string | null>(null);
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
+    const [firstName, setFirstName] = useState("");
+    const [lastName, setLastName] = useState("");
+    const [email, setEmail] = useState("");
+    const [phone, setPhone] = useState("");
 
     const selectedServiceData = services.find(
     (service) => service.id === selectedService
@@ -36,6 +42,57 @@ export default function BookPage() {
         setSelectedVehicle(vehicleId);
         setSelectedService(null);
     }
+
+    function handleConfirmBooking() {
+    if (
+        !selectedVehicle ||
+        !selectedService ||
+        !selectedDate ||
+        !selectedTime ||
+        !firstName.trim() ||
+        !lastName.trim() ||
+        !email.trim() ||
+        !phone.trim()
+    ) {
+        return;
+    }
+
+    const booking: Booking = {
+        id: `SR-${Date.now()}`,
+
+        customer: {
+            firstName: firstName.trim(),
+            lastName: lastName.trim(),
+            email: email.trim(),
+            phone: phone.trim(),
+        },
+
+        vehicleId: selectedVehicle,
+
+        serviceId: selectedService,
+        serviceDuration: selectedServiceData?.duration ?? 0,
+        servicePrice: 0,
+
+        addonIds: selectedAddons,
+        addonTotal: 0,
+
+        appointmentDate: selectedDate,
+        appointmentTime: selectedTime,
+
+        assignedDetailer: null,
+
+        total: 0,
+
+        status: "confirmed",
+
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+
+        lastModifiedBy: "customer",
+    };
+
+    console.log("Booking created:", booking);
+}
 
     return (
         <main className="min-h-screen bg-black px-8 py-16">
@@ -185,7 +242,15 @@ export default function BookPage() {
                                     selectedAddons={selectedAddons}
                                     selectedDate={selectedDate}
                                     selectedTime={selectedTime}
-                            />
+                                    firstName={firstName}
+                                    lastName={lastName}
+                                    email={email}
+                                    phone={phone}
+                                    onFirstNameChange={setFirstName}
+                                    onLastNameChange={setLastName}
+                                    onEmailChange={setEmail}
+                                    onPhoneChange={setPhone}
+                                />
 
                             <div className="mt-10 flex items-center justify-between">
                                 <button
@@ -197,8 +262,15 @@ export default function BookPage() {
                                 </button>
 
                             <button
-                                type="button"
-                                className="rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white transition hover:bg-blue-500"
+                                    type="button"
+                                    disabled={
+                                    !firstName.trim() ||
+                                    !lastName.trim() ||
+                                    !email.trim() ||
+                                    !phone.trim()
+                                    }
+                                    onClick={handleConfirmBooking}
+                                    className="rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
                             >
                                 Confirm Appointment
                             </button>

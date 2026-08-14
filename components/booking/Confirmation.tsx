@@ -8,6 +8,14 @@ type ConfirmationProps = {
     selectedAddons: string[];
     selectedDate: string;
     selectedTime: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    onFirstNameChange: (value: string) => void;
+    onLastNameChange: (value: string) => void;
+    onEmailChange: (value: string) => void;
+    onPhoneChange: (value: string) => void;
 };
 
 export default function Confirmation({
@@ -16,7 +24,16 @@ export default function Confirmation({
     selectedAddons,
     selectedDate,
     selectedTime,
+    firstName,
+    lastName,
+    email,
+    phone,
+    onFirstNameChange,
+    onLastNameChange,
+    onEmailChange,
+    onPhoneChange,
 }: ConfirmationProps) {
+
     const vehicle = vehicles.find(
         (vehicle) => vehicle.id === selectedVehicle
     );
@@ -61,6 +78,92 @@ export default function Confirmation({
                     Review your selections below before confirming your appointment.
                 </p>
             </div>
+
+            <div className="mt-10 rounded-xl border border-zinc-800 bg-zinc-950 p-6">
+    <h3 className="text-lg font-bold">
+        Your Information
+    </h3>
+
+    <div className="mt-6 grid gap-6 md:grid-cols-2">
+
+        <div>
+            <label
+                htmlFor="firstName"
+                className="text-sm font-semibold text-zinc-300"
+            >
+                First Name
+            </label>
+
+            <input
+                id="firstName"
+                type="text"
+                value={firstName}
+                onChange={(event) => onFirstNameChange(event.target.value)}
+                className="mt-2 w-full rounded-lg border border-zinc-800 bg-black px-4 py-3 text-white outline-none transition focus:border-blue-500"
+                placeholder="First name"
+                required
+            />
+        </div>
+
+        <div>
+            <label
+                htmlFor="lastName"
+                className="text-sm font-semibold text-zinc-300"
+            >
+                Last Name
+            </label>
+
+            <input
+                id="lastName"
+                type="text"
+                value={lastName}
+                onChange={(event) => onLastNameChange(event.target.value)}
+                className="mt-2 w-full rounded-lg border border-zinc-800 bg-black px-4 py-3 text-white outline-none transition focus:border-blue-500"
+                placeholder="Last name"
+                required
+            />
+        </div>
+
+        <div>
+            <label
+                htmlFor="email"
+                className="text-sm font-semibold text-zinc-300"
+            >
+                Email
+            </label>
+
+            <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(event) => onEmailChange(event.target.value)}
+                className="mt-2 w-full rounded-lg border border-zinc-800 bg-black px-4 py-3 text-white outline-none transition focus:border-blue-500"
+                placeholder="you@example.com"
+                required
+            />
+        </div>
+
+        <div>
+            <label
+                htmlFor="phone"
+                className="text-sm font-semibold text-zinc-300"
+            >
+                Phone Number
+            </label>
+
+            <input
+                id="phone"
+                type="tel"
+                value={phone}
+                onChange={(event) => onPhoneChange(event.target.value)}
+                className="mt-2 w-full rounded-lg border border-zinc-800 bg-black px-4 py-3 text-white outline-none transition focus:border-blue-500"
+                placeholder="(240) 555-0123"
+                required
+            />
+        </div>
+
+    </div>
+</div>
 
             <div className="mt-10 space-y-6">
 
