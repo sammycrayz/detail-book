@@ -3,11 +3,14 @@
 import { useState } from "react";
 import Image from "next/image";
 
+import { services } from "@/data/services";
+
 import BookingSteps from "@/components/booking/BookingSteps";
 import ServiceSelector from "@/components/booking/ServiceSelector";
 import VehicleSelector from "@/components/booking/VehicleSelector";
 import AddonSelector from "@/components/booking/AddonSelector";
 import ScheduleSelector from "@/components/booking/ScheduleSelector";
+import Confirmation from "@/components/booking/Confirmation";
 
 export default function BookPage() {
     const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
@@ -16,6 +19,10 @@ export default function BookPage() {
     const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
     const [selectedDate, setSelectedDate] = useState<string | null>(null);
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
+
+    const selectedServiceData = services.find(
+    (service) => service.id === selectedService
+);
 
     const toggleAddon = (addonId: string) => {
     setSelectedAddons((current) =>
@@ -93,7 +100,7 @@ export default function BookPage() {
                                     onClick={() => setCurrentStep(1)}
                                     className="rounded-lg border border-zinc-700 px-6 py-3 font-semibold text-white transition hover:border-zinc-500"
                                 >
-                                    Back to vehicle
+                                    Back to Vehicle
                                 </button>
 
                                 <button
@@ -119,9 +126,9 @@ export default function BookPage() {
                                 <button
                                     type="button"
                                     onClick={() => setCurrentStep(2)}
-                                    className="rounded-lg border-zinc-700 px-6 py-3 font-semibold text-white transition hover:border-zinc-500"
+                                    className="rounded-lg border border-zinc-700 px-6 py-3 font-semibold text-white transition hover:border-zinc-500"
                                     >
-                                        Back to services
+                                        Back to Services
                                     </button>
 
                                     <button
@@ -140,6 +147,7 @@ export default function BookPage() {
                             <ScheduleSelector
                                 selectedDate={selectedDate}
                                 selectedTime={selectedTime}
+                                serviceDuration={selectedServiceData?.duration ?? 0}
                                 onDateSelect={setSelectedDate}
                                 onTimeSelect={setSelectedTime}
                             />
@@ -156,12 +164,46 @@ export default function BookPage() {
                                 <button
                                     type="button"
                                     disabled={!selectedDate || !selectedTime}
-                                    className="rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:bg-zinc-800disabled:text-zinc-500"
+                                    onClick={() => setCurrentStep(5)}
+                                    className="rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
                                     >
                                         Continue to Confirmation
                                     </button>
                             </div>
                         </>
+                    )}
+
+                    {currentStep === 5 &&
+                        selectedVehicle &&
+                        selectedService &&
+                        selectedDate &&
+                        selectedTime && (
+                            <>
+                                <Confirmation
+                                    selectedVehicle={selectedVehicle}
+                                    selectedService={selectedService}
+                                    selectedAddons={selectedAddons}
+                                    selectedDate={selectedDate}
+                                    selectedTime={selectedTime}
+                            />
+
+                            <div className="mt-10 flex items-center justify-between">
+                                <button
+                                    type="button"
+                                    onClick={() => setCurrentStep(4)}
+                                    className="rounded-lg border border-zinc-700 px-6 py-3 font-semibold text-white transition hover:border-zinc-500"
+                                >
+                                    Back to Schedule
+                                </button>
+
+                            <button
+                                type="button"
+                                className="rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white transition hover:bg-blue-500"
+                            >
+                                Confirm Appointment
+                            </button>
+                        </div>
+                    </>
                     )}
 
                 </div>

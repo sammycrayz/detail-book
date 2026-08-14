@@ -1,38 +1,32 @@
+import { getAvailableTimes } from "@/data/booking";
+
 type ScheduleSelectorProps = {
     selectedDate: string | null;
     selectedTime: string | null;
+    serviceDuration: number;
     onDateSelect: (date: string) => void;
     onTimeSelect: (time: string) => void;
 };
 
 const dates = [
-    "2026-08-13",
-    "2026-08-14",
-    "2026-08-15",
-    "2026-08-16",
     "2026-08-17",
-];
-
-const times = [
-    "9:00 AM",
-    "9:30 AM",
-    "10:00 AM",
-    "10:30 AM",
-    "11:00 AM",
-    "11:30 AM",
-    "12:00 PM",
-    "12:30 PM",
-    "1:00 PM",
-    "1:30 PM",
-    "2:00 PM",
+    "2026-08-18",
+    "2026-08-19",
 ];
 
 export default function ScheduleSelector({
     selectedDate,
     selectedTime,
+    serviceDuration,
     onDateSelect,
     onTimeSelect,
+    
 }: ScheduleSelectorProps) {
+
+const times = selectedDate
+        ? getAvailableTimes(selectedDate, serviceDuration)
+        : [];
+
     return (
         <div>
             <div className="text-center">
