@@ -298,6 +298,13 @@ export default function BookPage() {
                                         />
 
                                         <Link
+                                            href="/contact"
+                                            className="rounded-lg border border-zinc-700 px-6 py-3 text-center font-semibold text-zinc-300 transition hover:border-zinc-500 hover:text-white"
+                                        >
+                                            Contact Us
+                                        </Link>
+
+                                        <Link
                                             href="/"
                                             className="rounded-lg bg-blue-700 px-6 py-3 text-center font-semibold text-white transition hover:bg-blue-500"
                                         >

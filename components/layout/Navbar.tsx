@@ -22,9 +22,12 @@ export default function Navbar() {
                     Gallery
                 </a>
 
-                <a href="#contact" className="text-sm hover:text-blue-400 transition">
+               <Link
+                    href="/contact"
+                    className="text-sm hover:text-blue-400 transition"
+                >
                     Contact
-                </a>
+                </Link>
         
             <Link href="/book">
                 <Button>
