@@ -237,6 +237,7 @@ export default async function BookingDetailPage({
                     <BookingActions
                         bookingId={booking.id}
                         currentDetailer={booking.assigned_detailer}
+                        status={booking.status}
                     />
 
                 </div>

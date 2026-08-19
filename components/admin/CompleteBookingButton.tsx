@@ -4,17 +4,22 @@ import { useState } from "react";
 
 type CompleteBookingButtonProps = {
     bookingId: string;
+    status: string;
 };
 
 export default function CompleteBookingButton({
     bookingId,
+    status,
 }: CompleteBookingButtonProps) {
+    
     const [isSaving, setIsSaving] = useState(false);
-    const [message, setMessage] = useState("");
+
+    if (status === "completed") {
+    return null;
+}
 
     async function handleComplete() {
         setIsSaving(true);
-        setMessage("");
 
         const response = await fetch(
             `/api/admin/bookings/${bookingId}`,
@@ -30,13 +35,11 @@ export default function CompleteBookingButton({
         );
 
         if (!response.ok) {
-            setMessage("Failed to complete booking.");
             setIsSaving(false);
             return;
         }
 
-        setMessage("Booking completed!");
-        setIsSaving(false);
+        window.location.reload();
     }
 
     return (
@@ -51,12 +54,6 @@ export default function CompleteBookingButton({
                     ? "Updating..."
                     : "Mark as Completed"}
             </button>
-
-            {message && (
-                <p className="mt-3 text-sm text-zinc-400">
-                    {message}
-                </p>
-            )}
         </div>
     );
 }

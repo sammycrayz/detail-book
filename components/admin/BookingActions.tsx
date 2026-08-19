@@ -7,11 +7,13 @@ import CompleteBookingButton from "@/components/admin/CompleteBookingButton";
 type BookingActionsProps = {
     bookingId: string;
     currentDetailer: "carter" | "harrison" | null;
+    status: string;
 };
 
 export default function BookingActions({
     bookingId,
     currentDetailer,
+    status,
 }: BookingActionsProps) {
     const [detailer, setDetailer] = useState(
         currentDetailer ?? ""
@@ -95,6 +97,7 @@ export default function BookingActions({
             <div className="mt-3">
                 <CompleteBookingButton
                     bookingId={bookingId}
+                    status={status}
                 />
             </div>
 
