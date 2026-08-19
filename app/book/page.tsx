@@ -31,9 +31,21 @@ export default function BookPage() {
     const [email, setEmail] = useState("");
     const [phone, setPhone] = useState("");
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const [submittedBookingId, setSubmittedBookingId] = useState("");
+    const [submittedTotal, setSubmittedTotal] = useState(0);
 
     const selectedServiceData = services.find(
         (service) => service.id === selectedService
+    );
+
+    const selectedVehicleData = vehicles.find(
+    (vehicle) => vehicle.id === selectedVehicle
+    );
+
+    const selectedAddonNames = selectedAddons.map(
+        (addonId) =>
+            addons.find((addon) => addon.id === addonId)?.name ??
+            addonId
     );
 
     const toggleAddon = (addonId: string) => {
@@ -159,6 +171,8 @@ export default function BookPage() {
 
     console.log("Booking successfully created:", booking);
 
+    setSubmittedBookingId(booking.id);
+    setSubmittedTotal(booking.total);
     setIsSubmitted(true);
 }
 
@@ -192,25 +206,35 @@ export default function BookPage() {
                                 </div>
 
                                 <h2 className="mt-6 text-3xl font-black">
-                                    Appointment Request Submitted!
+                                    Appointment Confirmed!
                                 </h2>
 
                                 <p className="mt-4 text-zinc-400">
-                                    Thank you, {firstName}! Your appointment request has been
-                                    received.
+                                    Thank you, {firstName}! Your detailing appointment has been
+                                    successfully scheduled.
                                 </p>
 
                                 <p className="mt-3 text-zinc-400">
-                                    We&apos;ll review your request and send a confirmation to{" "}
-                                    {email} once your appointment is finalized.
+                                    A confirmation has been sent to{" "}
+                                    {email}.
                                 </p>
 
                                 <div className="mt-8 rounded-xl border border-zinc-800 bg-zinc-950 p-6 text-left">
                                     <h3 className="font-bold">
-                                        Appointment Details
+                                        Booking Summary
                                     </h3>
 
                                     <div className="mt-4 space-y-2 text-sm text-zinc-400">
+
+                                        <p>
+                                            <span className="font-semibold text-zinc-300">
+                                                Booking ID:
+                                            </span>{" "}
+                                            <span className="font-semibold text-zinc-200">
+                                                {submittedBookingId}
+                                            </span>
+                                        </p>
+
                                         <p>
                                             <span className="font-semibold text-zinc-300">
                                                 Date:
@@ -218,12 +242,44 @@ export default function BookPage() {
                                             {selectedDate ? formatAppointmentDate(selectedDate) : ""}
                                         </p>
 
-                                        <p className="mt-2">
+                                        <p>
                                             <span className="font-semibold text-zinc-300">
                                                 Time:
                                             </span>{" "}
                                             <span className="font-semibold text-zinc-200">
                                                 {selectedTime}
+                                            </span>
+                                        </p>
+
+                                        <p>
+                                            <span className="font-semibold text-zinc-300">
+                                                Service:
+                                            </span>{" "}
+                                            {selectedServiceData?.name ?? ""}
+                                        </p>
+
+                                        <p>
+                                            <span className="font-semibold text-zinc-300">
+                                                Vehicle:
+                                            </span>{" "}
+                                            {selectedVehicleData?.name ?? ""}
+                                        </p>
+
+                                        <p>
+                                            <span className="font-semibold text-zinc-300">
+                                                Add-Ons:
+                                            </span>{" "}
+                                            {selectedAddonNames.length > 0
+                                                ? selectedAddonNames.join(", ")
+                                                : "None"}
+                                        </p>
+
+                                        <p>
+                                            <span className="font-semibold text-zinc-300">
+                                                Total:
+                                            </span>{" "}
+                                            <span className="font-semibold text-blue-400">
+                                                ${submittedTotal}
                                             </span>
                                         </p>
                                         
