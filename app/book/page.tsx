@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 import { services } from "@/data/services";
 import type { Booking } from "@/data/bookings";
@@ -18,6 +19,7 @@ import VehicleSelector from "@/components/booking/VehicleSelector";
 import AddonSelector from "@/components/booking/AddonSelector";
 import ScheduleSelector from "@/components/booking/ScheduleSelector";
 import Confirmation from "@/components/booking/Confirmation";
+import AddToCalendarButton from "@/components/booking/AddToCalendarButton";
 
 export default function BookPage() {
     const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
@@ -285,6 +287,24 @@ export default function BookPage() {
                                         
                                     </div>
                                 </div>
+
+                                    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+                                        <AddToCalendarButton
+                                            bookingId={submittedBookingId}
+                                            date={selectedDate ?? ""}
+                                            time={selectedTime ?? ""}
+                                            service={selectedServiceData?.name ?? ""}
+                                            vehicle={selectedVehicleData?.name ?? ""}
+                                        />
+
+                                        <Link
+                                            href="/"
+                                            className="rounded-lg bg-blue-700 px-6 py-3 text-center font-semibold text-white transition hover:bg-blue-500"
+                                        >
+                                            Return Home
+                                        </Link>
+                                    </div>
+
                             </div>
                         </div>
                     ) : (
