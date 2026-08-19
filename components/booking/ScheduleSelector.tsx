@@ -14,16 +14,27 @@ const dates = [
     "2026-08-19",
 ];
 
+function formatWeekday(date: string) {
+    return new Date(`${date}T00:00:00`).toLocaleDateString("en-US", {
+        weekday: "long",
+    });
+}
+
+function formatMonthDay(date: string) {
+    return new Date(`${date}T00:00:00`).toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+    });
+}
+
 export default function ScheduleSelector({
     selectedDate,
     selectedTime,
     serviceDuration,
     onDateSelect,
     onTimeSelect,
-    
 }: ScheduleSelectorProps) {
-
-const times = selectedDate
+    const times = selectedDate
         ? getAvailableTimes(selectedDate, serviceDuration)
         : [];
 
@@ -63,7 +74,13 @@ const times = selectedDate
                                         : "border-zinc-800 bg-zinc-950 hover:border-zinc-600"
                                 }`}
                             >
-                                {date}
+                                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                                    {formatWeekday(date)}
+                                </p>
+
+                                <p className="mt-1 text-lg font-bold">
+                                    {formatMonthDay(date)}
+                                </p>
                             </button>
                         );
                     })}
@@ -90,9 +107,9 @@ const times = selectedDate
                                             ? "border-blue-500 bg-blue-950/40 text-white"
                                             : "border-zinc-800 bg-zinc-950 hover:border-zinc-600"
                                     }`}
-                                    >
-                                        {time}
-                                    </button>
+                                >
+                                    {time}
+                                </button>
                             );
                         })}
                     </div>

@@ -10,6 +10,8 @@ import { supabase } from "@/lib/supabase/client";
 import { vehicles } from "@/data/vehicles";
 import { addons } from "@/data/addons";
 
+import { formatAppointmentDate } from "@/lib/formatters";
+
 import BookingSteps from "@/components/booking/BookingSteps";
 import ServiceSelector from "@/components/booking/ServiceSelector";
 import VehicleSelector from "@/components/booking/VehicleSelector";
@@ -213,15 +215,18 @@ export default function BookPage() {
                                             <span className="font-semibold text-zinc-300">
                                                 Date:
                                             </span>{" "}
-                                            {selectedDate}
+                                            {selectedDate ? formatAppointmentDate(selectedDate) : ""}
                                         </p>
 
-                                        <p>
+                                        <p className="mt-2">
                                             <span className="font-semibold text-zinc-300">
                                                 Time:
                                             </span>{" "}
-                                            {selectedTime}
+                                            <span className="font-semibold text-zinc-200">
+                                                {selectedTime}
+                                            </span>
                                         </p>
+                                        
                                     </div>
                                 </div>
                             </div>
