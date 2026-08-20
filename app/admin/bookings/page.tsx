@@ -164,7 +164,7 @@ export default async function AdminBookingsPage() {
                                     href={`/admin/bookings/${booking.id}`}
                                     className="block p-6 transition hover:bg-zinc-900/50"
                                 >
-                                    <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                                    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-8">
                                         <div className="min-w-0">
                                             <div className="flex flex-wrap items-center gap-3">
                                                 <h3 className="text-lg font-bold">
@@ -198,7 +198,7 @@ export default async function AdminBookingsPage() {
                                             </div>
                                         </div>
 
-                                        <div className="grid gap-4 sm:grid-cols-2 lg:min-w-105 lg:grid-cols-3">
+                                        <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                                             <div>
                                                 <p className="text-xs font-semibold uppercase tracking-wide text-zinc-600">
                                                     Appointment
