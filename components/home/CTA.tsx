@@ -1,4 +1,5 @@
 import Button from "@/components/ui/Button";
+import Link from "next/link";
 
 export default function CTA() {
     return (
@@ -21,9 +22,11 @@ export default function CTA() {
                 </p>
 
                 <div className="mt-10 flex justify-center">
-                    <Button>
-                        Book Your Detail
-                    </Button>
+                    <Link href="/book">
+                        <Button>
+                            Book Your Detail
+                        </Button>
+                    </Link>
                 </div>
 
             </div>

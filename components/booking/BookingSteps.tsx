@@ -15,7 +15,7 @@ export default function BookingSteps({
 }: BookingStepsProps) {
     return (
         <div className="mb-12">
-            <div className="mx-auto flex max-w-4xl items-center justify-center">
+            <div className="mx-auto flex w-full max-w-4xl items-center justify-center sm:w-auto">
                 {steps.map((step, index) => {
                     const stepNumber = index + 1;
                     const isActive = stepNumber === currentStep;
@@ -26,7 +26,7 @@ export default function BookingSteps({
                             key={step}
                             className="flex items-center"
                         >
-                            <div className="flex flex-col items-center">
+                            <div className="flex w-12 flex-col items-center sm:w-auto">
                                 <div
                                     className={`flex h-10 w-10 items-center justify-center rounded-full border text-sm font-bold transition ${
                                         isActive || isComplete
@@ -38,7 +38,7 @@ export default function BookingSteps({
                                 </div>
 
                                 <span
-                                    className={`mt-2 text-xs font-semibold ${
+                                    className={`mt-2 text-center text-xs font-semibold leading-tight ${
                                         isActive
                                             ? "text-blue-400"
                                             : "text-zinc-500"
@@ -50,7 +50,7 @@ export default function BookingSteps({
 
                             {index < steps.length - 1 && (
                                 <div
-                                    className={`mx-4 h-px w-16 ${
+                                    className={`mx-1 h-px flex-1 sm:mx-4 sm:w-16 sm:flex-none ${
                                         isComplete
                                             ? "bg-blue-700"
                                             : "bg-zinc-800"

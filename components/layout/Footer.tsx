@@ -46,7 +46,7 @@ export default function Footer() {
                         <p className="mt-4 text-zinc-600">
                             Designed & Developed by{" "}
                             <a
-                                href="YOUR_PORTFOLIO_URL"
+                                href="https://sammycrayz.github.io/sammy-portfolio/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="transition hover:text-blue-400"

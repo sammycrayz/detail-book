@@ -1,4 +1,5 @@
 import Button from "@/components/ui/Button";
+import Link from "next/link";
 
 export default function Hero () {
     return (
@@ -19,16 +20,20 @@ export default function Hero () {
                 Professional detailing that restores your vehicle&apos;s appearance with precision, care, and attention to detail
             </p>
 
-            <div className= "mt-10 flex justify-center gap-4">
-                <Button>
-                Book Now
-                </Button>
+            <div className="mt-10 flex justify-center gap-4">
+                <Link href="/book">
+                    <Button>
+                        Book Now
+                    </Button>
+                </Link>
 
-                <Button variant="secondary">
-                    View Services
-                </Button>
+                <a href="#services">
+                    <Button variant="secondary">
+                        View Services
+                    </Button>
+                </a>
             </div>
-            </div>
-            </section>
+        </div>
+        </section>
     )
 }
